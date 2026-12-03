@@ -229,19 +229,37 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:v
   <p class="intro">Catálogo común de etiquetas para relacionar trabajo entre épicas, actividades y pruebas. Se va ampliando: si necesitas una que no está, pídela a Gestión y se añade aquí antes de usarla.</p>
   <h3>Reglas</h3>
   <ul class="plain">
-    <li><b>Jira distingue mayúsculas y no admite espacios.</b> <code>Espacios_tematicos</code> y <code>espacios_tematicos</code> son etiquetas distintas. Copia la forma exacta del catálogo.</li>
+    <li><b>Jira distingue mayúsculas y no admite espacios.</b> <code>Espacio_judicial</code> y <code>espacio_judicial</code> son etiquetas distintas. Copia la forma exacta del catálogo.</li>
     <li><b>Formato:</b> palabras unidas con guion bajo, sin tildes ni ñ, primera letra en mayúscula.</li>
     <li><b>De general a concreta:</b> la etiqueta del ámbito amplio y, si aplica, la del componente o espacio concreto.</li>
     <li><b>Pocas y con sentido:</b> si no sirve para filtrar, no se pone. Nada de singular y plural, ni con y sin tilde, para el mismo concepto.</li>
     <li>No se escribe <code>#</code> delante. La única con <code>#</code> es <code>#mediciones</code>, que pone Jira sola.</li>
   </ul>
 
+  <h3>Etiquetas obligatorias por tipo y equipo</h3>
+  <p>Cada equipo indica qué etiquetas se usarán en cada tipo de tarea, para poder filtrar luego con las mismas etiquetas. Las celdas vacías están por definir con cada equipo; la columna <b>Todos</b> es lo que aplica a cualquier equipo.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Tipo</th><th>Todos</th><th>Gestión</th><th>Analítica</th><th>Research</th><th>Diseño</th><th>Pruebas</th></tr></thead>
+    <tbody>
+<tr><td><b>Épica</b></td><td><div class="pat"><code>Encargo_&lt;Mes&gt;_&lt;AA&gt;</code><button class="cp" data-t="Encargo_<Mes>_<AA>">Copiar</button></div><br><div class="pat"><code>ENC0nn_&lt;Mes&gt;_&lt;AAAA&gt;</code><button class="cp" data-t="ENC0nn_<Mes>_<AAAA>">Copiar</button></div></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><b>Actividad</b></td><td><div class="pat"><code>CDGE-&lt;nº épica&gt;</code><button class="cp" data-t="CDGE-<nº épica>">Copiar</button></div><br><div class="pat"><code>ENC0nn_&lt;Mes&gt;_&lt;AAAA&gt;</code><button class="cp" data-t="ENC0nn_<Mes>_<AAAA>">Copiar</button></div><br><div class="pat"><code>Encargo_&lt;Mes&gt;_&lt;AA&gt;</code><button class="cp" data-t="Encargo_<Mes>_<AA>">Copiar</button></div></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><b>Subtarea</b></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><b>Tarea</b></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><b>Test Case</b></td><td></td><td></td><td></td><td></td><td></td><td><div class="pat"><code>NTT_&lt;Mes&gt;_&lt;AA&gt;</code><button class="cp" data-t="NTT_<Mes>_<AA>">Copiar</button></div><br><div class="pat"><code>CDGE-&lt;nº épica&gt;</code><button class="cp" data-t="CDGE-<nº épica>">Copiar</button></div></td></tr>
+<tr><td><b>Test Plan</b></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><b>Test Execution</b></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><b>HDU</b></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><b>Error</b></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><b>Defecto</b></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    </tbody></table></div>
+
   <h3>1. Encargos (épicas)</h3>
   <p>Toda épica de encargo lleva esta etiqueta <b>obligatoria</b>.</p>
   <div class="tw"><table>
     <thead><tr><th>Etiqueta (patrón)</th><th>Ejemplo</th><th>Qué indica</th><th>Uso</th></tr></thead>
     <tbody>
-    <tr><td><div class="pat"><code>Encargo_&lt;Mes&gt;_&lt;AA&gt;</code><button class="cp" data-t="Encargo_<Mes>_<AA>">Copiar</button></div></td><td><div class="pat"><code>Encargo_Diciembre_26</code><button class="cp" data-t="Encargo_Diciembre_26">Copiar</button></div></td><td>Encargo del mes. Mes en español con mayúscula inicial y año con dos cifras.</td><td><span class="st fail">Obligatoria</span></td></tr>
+    <tr><td><div class="pat"><code>Encargo_&lt;Mes&gt;_&lt;AA&gt;</code><button class="cp" data-t="Encargo_<Mes>_<AA>">Copiar</button></div></td><td><div class="pat"><code>Encargo_Diciembre_26</code><button class="cp" data-t="Encargo_Diciembre_26">Copiar</button></div></td><td>Encargo del mes: mes del Sprint y año con dos cifras. <b>Automática</b> al asignar Sprint a la épica.</td><td><span class="st fail">Obligatoria</span></td></tr>
+    <tr><td><div class="pat"><code>ENC0nn_&lt;Mes&gt;_&lt;AAAA&gt;</code><button class="cp" data-t="ENC0nn_<Mes>_<AAAA>">Copiar</button></div></td><td><div class="pat"><code>ENC058_Diciembre_2026</code><button class="cp" data-t="ENC058_Diciembre_2026">Copiar</button></div></td><td>Nº del encargo (sale del nombre de la épica) + mes y año (4 cifras) del Sprint. <b>Automática</b> al asignar Sprint a la épica.</td><td><span class="st fail">Obligatoria</span></td></tr>
     </tbody></table></div>
   <p>Las épicas y actividades más antiguas llevan otras etiquetas heredadas (<code>Research</code>, <code>MaDi</code>, <code>Validación</code>, <code>Documentación</code>, <code>SOL</code>, <code>SOL_012</code>, <code>IA</code>, <code>IA_SOL_012</code>). No se usan en encargos nuevos.</p>
 
@@ -255,16 +273,17 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:v
     <tr><td><div class="pat"><code>Encargo_&lt;Mes&gt;_&lt;AA&gt;</code><button class="cp" data-t="Encargo_<Mes>_<AA>">Copiar</button></div></td><td><div class="pat"><code>Encargo_Diciembre_26</code><button class="cp" data-t="Encargo_Diciembre_26">Copiar</button></div></td><td>La misma etiqueta que lleva la épica.</td><td><span class="st fail">Obligatoria</span></td></tr>
     <tr><td><div class="pat"><code>#mediciones</code><button class="cp" data-t="#mediciones">Copiar</button></div></td><td><div class="pat"><code>#mediciones</code><button class="cp" data-t="#mediciones">Copiar</button></div></td><td>La actividad o subtarea lleva mediciones. La pone Jira al marcar Mediciones = Sí.</td><td><span class="st todo">Automática</span></td></tr>
     </tbody></table></div>
-  <div class="note warn"><b>Por unificar.</b> El año va con dos cifras en <code>Encargo_Diciembre_26</code> y con cuatro en <code>ENC058_Diciembre_2026</code>. Hay que decidir un solo formato.</div>
 
-  <h3>3. Componentes del desarrollo (por completar)</h3>
-  <p>Etiquetas para relacionar el trabajo por componente o espacio, aunque esté en distintas épicas. Se pone la general y, si aplica, la concreta.</p>
+  <h3>3. Diseños en desarrollo (por completar)</h3>
+  <p>Etiquetas para relacionar el trabajo por diseño o espacio, aunque esté en distintas épicas. Los equipos aportan las que usarán; se añaden aquí según se definan.</p>
   <div class="tw"><table>
-    <thead><tr><th>Etiqueta</th><th>Qué agrupa</th><th>Nivel</th><th>Estado</th></tr></thead>
+    <thead><tr><th>Diseño en desarrollo</th><th>Qué contiene</th><th>Etiqueta</th></tr></thead>
     <tbody>
-    <tr><td><code>Espacios_tematicos</code></td><td>Todo lo de los espacios temáticos.</td><td>General</td><td><span class="st wait">Propuesta</span> · ya usada en 1 actividad</td></tr>
-    <tr><td><code>Espacio_vivienda</code></td><td>Espacio temático de Vivienda. Va junto a <code>Espacios_tematicos</code>.</td><td>Concreta</td><td><span class="st wait">Propuesta</span></td></tr>
-    <tr><td colspan="4"><em>Se añaden aquí las nuevas según se definan.</em></td></tr>
+<tr><td>Home sin login</td><td>Sin login</td><td><div class="pat"><code>Home_sinlogin</code><button class="cp" data-t="Home_sinlogin">Copiar</button></div></td></tr>
+<tr><td></td><td>Con login</td><td><div class="pat"><code>Home_login</code><button class="cp" data-t="Home_login">Copiar</button></div></td></tr>
+<tr><td>Espacios temáticos</td><td>Espacio judicial</td><td><div class="pat"><code>Espacio_judicial</code><button class="cp" data-t="Espacio_judicial">Copiar</button></div></td></tr>
+<tr><td></td><td>Espacio vivienda</td><td><div class="pat"><code>Espacio_vivienda</code><button class="cp" data-t="Espacio_vivienda">Copiar</button></div></td></tr>
+<tr><td></td><td>Espacio joven</td><td><div class="pat"><code>Espacio_joven</code><button class="cp" data-t="Espacio_joven">Copiar</button></div></td></tr>
     </tbody></table></div>
 
   <h3>4. Pruebas (QA, Accesibilidad y NTT)</h3>
@@ -283,8 +302,16 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:v
     <thead><tr><th>Qué quieres ver</th><th>JQL</th></tr></thead>
     <tbody>
     <tr><td>Todo el encargo del mes</td><td><div class="pat"><code>project = CDGE AND labels = Encargo_Diciembre_26</code><button class="cp" data-t="project = CDGE AND labels = Encargo_Diciembre_26">Copiar</button></div></td></tr>
-    <tr><td>Todo lo de espacios temáticos</td><td><div class="pat"><code>project = CDGE AND labels = Espacios_tematicos</code><button class="cp" data-t="project = CDGE AND labels = Espacios_tematicos">Copiar</button></div></td></tr>
+    <tr><td>Todo lo del espacio judicial</td><td><div class="pat"><code>project = CDGE AND labels = Espacio_judicial</code><button class="cp" data-t="project = CDGE AND labels = Espacio_judicial">Copiar</button></div></td></tr>
     <tr><td>Solo Vivienda</td><td><div class="pat"><code>project = CDGE AND labels = Espacio_vivienda</code><button class="cp" data-t="project = CDGE AND labels = Espacio_vivienda">Copiar</button></div></td></tr>
+    </tbody></table></div>
+  <h3>Cómo debe verse cada etiqueta</h3>
+  <p>Ejemplo real de las dos etiquetas de encargo que lleva una épica (y sus actividades). Se escriben tal cual, sin espacios y con mayúscula inicial.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Etiqueta</th><th>Cómo se lee</th></tr></thead>
+    <tbody>
+    <tr><td><div class="pat"><code>Encargo_Diciembre_26</code><button class="cp" data-t="Encargo_Diciembre_26">Copiar</button></div></td><td><code>Encargo</code> + mes del Sprint (<code>Diciembre</code>) + año con 2 cifras (<code>26</code>).</td></tr>
+    <tr><td><div class="pat"><code>ENC048_Diciembre_2026</code><button class="cp" data-t="ENC048_Diciembre_2026">Copiar</button></div></td><td><code>ENC048</code> número del encargo + mes del Sprint (<code>Diciembre</code>) + año con 4 cifras (<code>2026</code>).</td></tr>
     </tbody></table></div>
 </section>
 
@@ -521,7 +548,7 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:v
   <ol class="steps">
     <li><b>Revisa el campo Mediciones</b> en la actividad y en cada subtarea. Si tu trabajo lleva mediciones, selecciona <code>Sí</code> (Jira añade solo la etiqueta <code>#mediciones</code>).</li>
     <li>Subtareas: el prefijo de Gestión está por definir. Hasta entonces, sigue el patrón general de <a href="#subtareas">Subtareas</a>.</li>
-    <li><b>Etiquetas:</b> usa las del catálogo común (ver <a href="#etiquetas">Etiquetas</a>), por ejemplo <code>Espacios_tematicos</code> y, si aplica, la del espacio concreto.</li>
+    <li><b>Etiquetas:</b> usa las del catálogo común (ver <a href="#etiquetas">Etiquetas</a>), por ejemplo <code>Espacio_judicial</code> o <code>Home_login</code> si aplica.</li>
     <li>Información relevante para todo el equipo, en la <b>descripción</b>; el resto, en <b>comentarios</b>.</li>
     <li>Gestión puede cambiar de estado cualquier actividad y épica, y mantiene el catálogo de etiquetas.</li>
   </ol>
@@ -544,7 +571,7 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:v
   <ol class="steps">
     <li><b>Revisa el campo Mediciones</b> en la actividad y en cada subtarea. Si tu trabajo lleva mediciones, selecciona <code>Sí</code> (Jira añade solo la etiqueta <code>#mediciones</code>).</li>
     <li>Subtareas de tu equipo: <code>AN_&lt;nº encargo&gt; - Nombre de la actividad</code>. Cópialas en la descripción de la actividad con su estado y usa el <b>semáforo</b> (verde validado, amarillo con fricción, rojo bloqueado, azul en curso).</li>
-    <li><b>Etiquetas:</b> usa las del catálogo común (ver <a href="#etiquetas">Etiquetas</a>), por ejemplo <code>Espacios_tematicos</code> y, si aplica, la del espacio concreto.</li>
+    <li><b>Etiquetas:</b> usa las del catálogo común (ver <a href="#etiquetas">Etiquetas</a>), por ejemplo <code>Espacio_judicial</code> o <code>Home_login</code> si aplica.</li>
     <li>Información relevante para todo el equipo, en la <b>descripción</b>; el resto, en <b>comentarios</b>.</li>
     <li>Como equipo de Mediciones: cuando una actividad con <b>Mediciones = Sí</b> llega a VAL, Jira avisa a Borja Núñez y lo añade como colaborador.</li>
   </ol>
@@ -595,7 +622,7 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:v
   <ol class="steps">
     <li><b>Revisa el campo Mediciones</b> en la actividad y en cada subtarea. Si tu trabajo lleva mediciones, selecciona <code>Sí</code> (Jira añade solo la etiqueta <code>#mediciones</code>).</li>
     <li>Subtareas de tu equipo: <code>RS_&lt;nº encargo&gt; - Nombre de la actividad</code>. Cópialas en la descripción de la actividad con su estado y usa el <b>semáforo</b> (verde validado, amarillo con fricción, rojo bloqueado, azul en curso).</li>
-    <li><b>Etiquetas:</b> usa las del catálogo común (ver <a href="#etiquetas">Etiquetas</a>), por ejemplo <code>Espacios_tematicos</code> y, si aplica, la del espacio concreto.</li>
+    <li><b>Etiquetas:</b> usa las del catálogo común (ver <a href="#etiquetas">Etiquetas</a>), por ejemplo <code>Espacio_judicial</code> o <code>Home_login</code> si aplica.</li>
     <li>Información relevante para todo el equipo, en la <b>descripción</b>; el resto, en <b>comentarios</b>.</li>
   </ol>
 </section>
@@ -621,7 +648,7 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:v
     <li><b>Revisa el campo Mediciones</b> en la actividad y en cada subtarea. Si tu trabajo lleva mediciones, selecciona <code>Sí</code> (Jira añade solo la etiqueta <code>#mediciones</code>).</li>
     <li>Subtareas de tu equipo: <code>DS_&lt;nº encargo&gt; - Nombre de la actividad</code>. Cópialas en la descripción de la actividad con su estado y usa el <b>semáforo</b> (verde validado, amarillo con fricción, rojo bloqueado, azul en curso).</li>
     <li>Los defectos de diseño encontrados en <b>VAL</b> se registran como <b>Error</b>; los de <b>Producción</b>, como <b>Defect</b>.</li>
-    <li><b>Etiquetas:</b> usa las del catálogo común (ver <a href="#etiquetas">Etiquetas</a>), por ejemplo <code>Espacios_tematicos</code> y, si aplica, la del espacio concreto.</li>
+    <li><b>Etiquetas:</b> usa las del catálogo común (ver <a href="#etiquetas">Etiquetas</a>), por ejemplo <code>Espacio_judicial</code> o <code>Home_login</code> si aplica.</li>
     <li>Información relevante para todo el equipo, en la <b>descripción</b>; el resto, en <b>comentarios</b>.</li>
   </ol>
 </section>
