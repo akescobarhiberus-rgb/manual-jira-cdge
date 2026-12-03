@@ -1,4 +1,12 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+.fig{border:1px solid var(--line,#2a3550);border-radius:10px;padding:14px;margin:12px 0;background:rgba(127,127,127,.06)}
+.fig .cap{font-size:.85em;opacity:.75;margin-top:8px}
+.mk{display:flex;flex-direction:column;gap:6px;max-width:360px}
+.mk .it{padding:7px 10px;border-radius:6px;border:1px solid rgba(127,127,127,.35);font-size:.9em}
+.mk .it.hl{border-color:#2f7bff;background:rgba(47,123,255,.15);font-weight:600}
+.mk .req{border-color:#d33;}
+.mk .err{color:#e55;font-size:.78em;margin-top:-3px}
+</style></head><body>
 <title>Manual Jira CDGE</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -320,7 +328,18 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:v
   <p class="intro">Una épica es un encargo de Madrid Digital: el contenedor de todo lo que se hace para él. Agrupa funcionalidades, evoluciones o servicios y de ella cuelgan actividades, tareas, planes, ejecuciones y casos.</p>
   <div class="note info"><b>Los encargos se crean como Epic.</b> Jira también tiene un tipo «Encargo», pero no se usa: todo encargo de Madrid Digital (y las bolsas mensuales NTT) se registra como <b>Epic</b>.</div>
   <h3>Estados de la épica</h3>
-  <p><span class="st todo">Backlog</span><span class="st prog">Preparación</span><span class="st prog">En curso</span><span class="st prog">En pausa</span><span class="st prog">En cierre</span><span class="st done">Cerrada</span><span class="st todo">Descartado</span></p>
+  <p>Recorrido normal: <span class="st todo">Backlog</span> → <span class="st prog">Preparación</span> → <span class="st prog">En curso</span> → <span class="st prog">En cierre</span> → <span class="st done">Cerrada</span>. Desde <span class="st prog">En curso</span> también se puede pasar a <span class="st prog">En pausa</span>, y desde cualquier estado a <span class="st todo">Descartado</span>.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Estado</th><th>Qué significa</th></tr></thead>
+    <tbody>
+    <tr><td><span class="st todo">Backlog</span></td><td>El encargo existe pero aún no se ha confirmado ni preparado.</td></tr>
+    <tr><td><span class="st prog">Preparación</span></td><td>Gestión crea las actividades y las asigna, define las horas de cada una, añade prioridades, responsables, etc.</td></tr>
+    <tr><td><span class="st prog">En curso</span></td><td>Todas las actividades están asignadas y arranca el Sprint. Se hace seguimiento y la épica sigue en curso hasta que todas sus actividades estén <b>Cerradas o Descartadas</b>. <b>Si queda alguna actividad en curso, la épica no se puede cerrar.</b></td></tr>
+    <tr><td><span class="st prog">En pausa</span></td><td>El encargo se detiene temporalmente.</td></tr>
+    <tr><td><span class="st prog">En cierre</span></td><td>Se revisan los entregables de forma correcta y se entregan a Madrid.</td></tr>
+    <tr><td><span class="st done">Cerrada</span></td><td>Aceptada por Madrid y cerrada OK.</td></tr>
+    <tr><td><span class="st todo">Descartado</span></td><td>Se cancela el encargo (se puede llegar desde cualquier estado).</td></tr>
+    </tbody></table></div>
   <h3>Campos</h3>
   <ul class="plain">
     <li><b>Obligatorios:</b> Resumen, Proyecto, Informador y Colaboradores.</li>
@@ -530,28 +549,52 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:v
 
 <section id="gestion">
   <h2>Gestión</h2>
-  <p class="intro">Actividades de coordinación y gobierno. Subtipos del campo SUBTIPO: <code>Gestión del sistema de diseño (MADI)</code>, <code>Gestión de producto Cuenta Digital</code> y <code>Adopción, Comunicación, CRO y Difusión</code>.</p>
-  <div class="cards">
-    <div class="card"><h4>Sistema de diseño (MADI)</h4><p>Se ve hoy en la épica «MaDi - Documentación» y en 158 tareas «MaDi - Documentación - &lt;componente&gt;» (ribbon, show_more, menu_steps, bottom_bar…).</p></div>
-    <div class="card"><h4>Producto Cuenta Digital</h4><p>Seguimiento de la evolución del producto y de las plantillas de servicio (p. ej. CD-ENC034).</p></div>
-    <div class="card"><h4>Adopción y difusión</h4><p>Comunicación, CRO y difusión de los servicios.</p></div>
-  </div>
-  <h3>Cómo se usa</h3>
+  <p class="intro">Gestión crea las <b>épicas</b> (encargos) y las <b>actividades</b>, las asigna y hace el seguimiento hasta el cierre. Subtipos del campo SUBTIPO de Gestión: <code>Gestión del sistema de diseño (MADI)</code>, <code>Gestión de producto Cuenta Digital</code> y <code>Adopción, Comunicación, CRO y Difusión</code>.</p>
+
+  <h3>Épicas: qué hace Gestión en cada estado</h3>
+  <p>Detalle completo en <a href="#epica">Épica (Encargo)</a>.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Estado</th><th>Qué hace Gestión</th></tr></thead>
+    <tbody>
+    <tr><td><span class="st prog">Preparación</span></td><td>Crea las actividades y las asigna. Define las horas de cada actividad, añade prioridades, responsables, etc.</td></tr>
+    <tr><td><span class="st prog">En curso</span></td><td>Todas las tareas ya están asignadas y se arranca el Sprint. Hace seguimiento y mantiene la épica en curso hasta que todas las actividades estén cerradas o descartadas. Con actividades en curso, el encargo no se puede cerrar.</td></tr>
+    <tr><td><span class="st prog">En cierre</span></td><td>Revisa que los entregables estén correctos y los entrega a Madrid.</td></tr>
+    <tr><td><span class="st done">Cerrada</span></td><td>Madrid lo acepta y se cierra OK.</td></tr>
+    </tbody></table></div>
+
+  <h3>Actividades: cómo se crean</h3>
+  <p>La actividad se crea siempre <b>desde dentro de la épica</b>, no desde el botón Crear general, para que quede enlazada a su encargo.</p>
   <ol class="steps">
-    <li>Crea la <b>Actividad</b> con el subtipo de gestión y el entregable (acta, informe, plan, documentación…).</li>
-    <li>Si hay trabajo por componente, desglósalo en <b>Tareas</b> hijas de la misma épica con el patrón <code>MaDi - Documentación - &lt;componente&gt;</code>.</li>
-    <li>Mueve la tarea: <span class="st todo">Tareas por hacer</span> → <span class="st prog">En curso</span> → <span class="st wait">Pending Validation</span> → <span class="st done">Finalizado</span>. Usa <span class="st fail">Blocked</span> con la etiqueta <code>bloqueo</code> si algo la detiene.</li>
-    <li>Etiqueta para poder filtrar: <code>MaDi</code>, <code>Documentación</code>.</li>
-    <li>Registra horas por perfil en la actividad padre.</li>
+    <li>Abre la épica y pulsa el <b>+</b> que hay bajo el título. Elige <b>Crear actividad secundaria</b> (atajo <code>C</code>).
+      <div class="fig"><div class="mk"><div class="it">Buscar elemento del menú</div><div class="it hl">Crear actividad secundaria</div><div class="it">Vincular actividad</div><div class="it">Añadir un archivo adjunto</div><div class="it">Añadir enlace web</div></div><div class="cap">Menú «+» de la épica.</div></div></li>
+    <li>En la fila que aparece abajo, escribe el nombre y cambia el tipo (desplegable de la derecha, pone «Feature») a <b>Actividades</b>. <b>No dejes Feature</b>: ese tipo no se usa.
+      <div class="fig"><div class="mk"><div class="it">Evolutivo · Test Plan · Test Execution · Tarea · Precondiciones · Test Set · Encargo</div><div class="it hl">Actividades</div><div class="it">Pon un nombre a esta feature &nbsp;·&nbsp; <b>Feature ▾</b> → elige Actividades</div></div><div class="cap">Selector de tipo al crear la actividad secundaria.</div></div></li>
+    <li>Escribe el nombre con la nomenclatura de la actividad: <code>AC_ENC&lt;nº&gt; - Descripción</code>. Ejemplo: <code>AC_ENC055 - Revisión de funcionalidad y correcta implementación</code>.</li>
+    <li>Abre la actividad y completa lo obligatorio (siguiente apartado).</li>
   </ol>
-  <h3>Qué debe hacer el equipo de Gestión</h3>
+
+  <h3>Qué debe rellenar Gestión (obligatorio)</h3>
   <ol class="steps">
-    <li><b>Revisa el campo Mediciones</b> en la actividad y en cada subtarea. Si tu trabajo lleva mediciones, selecciona <code>Sí</code> (Jira añade solo la etiqueta <code>#mediciones</code>).</li>
-    <li>Subtareas: el prefijo de Gestión está por definir. Hasta entonces, sigue el patrón general de <a href="#subtareas">Subtareas</a>.</li>
-    <li><b>Etiquetas:</b> usa las del catálogo común (ver <a href="#etiquetas">Etiquetas</a>), por ejemplo <code>Espacio_judicial</code> o <code>Home_login</code> si aplica.</li>
+    <li><b>Descripción general.</b> Usa la plantilla que trae la actividad: «Descripción general de la actividad» (Gestión: qué hay que hacer y para qué; objetivo, alcance y documentación de referencia) y «Estrategia» (Estado, Responsable, Entrega intermedia dd/mm, Deadline dd/mm).</li>
+    <li><b>Campos obligatorios.</b> Jira los marca en rojo y no deja guardar sin ellos:
+      <div class="fig"><div class="mk">
+        <div class="it req">Fecha de vencimiento *</div><div class="err">El campo Fecha de vencimiento es obligatorio</div>
+        <div class="it req">ENTREGABLE *</div><div class="err">El campo ENTREGABLE es obligatorio</div>
+        <div class="it req">SUBTIPO *</div><div class="err">El campo SUBTIPO es obligatorio</div>
+        <div class="it req">Fecha de entrega *</div><div class="err">El campo Fecha de entrega es obligatorio</div>
+      </div><div class="cap">Campos que Jira exige al crear la actividad.</div></div>
+      Además: <b>Persona asignada</b>, <b>Estimación original</b> y horas por perfil (ver <a href="#actividad">Actividades</a>), y el campo <b>Mediciones</b> (<code>Sí</code> si la actividad lleva mediciones).</li>
+    <li><b>Etiquetas obligatorias de la actividad.</b> Están en la <a href="#etiquetas">Batería de etiquetas</a>, apartado «2. Actividades»: <code>CDGE-&lt;nº épica&gt;</code>, <code>ENC0nn_&lt;Mes&gt;_&lt;AAAA&gt;</code> y <code>Encargo_&lt;Mes&gt;_&lt;AA&gt;</code>. Copia el enlace al apartado con el botón:
+      <div class="pat"><code>https://akescobarhiberus-rgb.github.io/manual-jira-cdge/#etiquetas</code><button class="cp" data-t="https://akescobarhiberus-rgb.github.io/manual-jira-cdge/#etiquetas">Copiar URL</button></div></li>
+  </ol>
+
+  <h3>Otras tareas de Gestión</h3>
+  <ul class="plain">
+    <li>Si hay trabajo por componente del sistema de diseño, desglósalo en <b>Tareas</b> hijas con el patrón <code>MaDi - Documentación - &lt;componente&gt;</code> (etiquetas <code>MaDi</code>, <code>Documentación</code>).</li>
     <li>Información relevante para todo el equipo, en la <b>descripción</b>; el resto, en <b>comentarios</b>.</li>
     <li>Gestión puede cambiar de estado cualquier actividad y épica, y mantiene el catálogo de etiquetas.</li>
-  </ol>
+    <li>Subtareas: el prefijo de Gestión está por definir. Hasta entonces, sigue el patrón general de <a href="#subtareas">Subtareas</a>.</li>
+  </ul>
 </section>
 
 <section id="analitica">
