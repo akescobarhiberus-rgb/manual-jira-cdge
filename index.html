@@ -269,7 +269,7 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:v
   <details style="max-width:none"><summary>Módulos (54 etiquetas)</summary>
   <div class="tw"><table>
   <thead><tr><th>Etiqueta</th><th>Módulo (Figma)</th><th>Submódulos / páginas</th><th>Estado de diseño</th></tr></thead>
-  <tbody>
+  <tbody id="tbl-modulos">
 <tr><td><div class="pat"><code>CD_acceso-registro</code><button class="cp" data-t="CD_acceso-registro">Copiar</button></div></td><td>Acceso, registro y onboarding</td><td>Registro y condiciones de uso; Biometría; Onboarding; Onboarding tour; Registro en inglés</td><td>Liberado</td></tr>
 <tr><td><div class="pat"><code>CD_login</code><button class="cp" data-t="CD_login">Copiar</button></div></td><td>Login y personalización</td><td>Login V4</td><td>Liberado</td></tr>
 <tr><td><div class="pat"><code>CD_personalizacion</code><button class="cp" data-t="CD_personalizacion">Copiar</button></div></td><td>Login y personalización</td><td>Personalización (preferencias en 5 pasos)</td><td>Liberado</td></tr>
@@ -324,7 +324,56 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:v
 <tr><td><div class="pat"><code>CD_tarjeta-transporte</code><button class="cp" data-t="CD_tarjeta-transporte">Copiar</button></div></td><td>Tarjeta transporte</td><td>—</td><td>En validación (bloqueado MD)</td></tr>
 <tr><td><div class="pat"><code>CD_avisos-empleo</code><button class="cp" data-t="CD_avisos-empleo">Copiar</button></div></td><td>Avisos empleo</td><td>—</td><td>En validación (bloqueado MD)</td></tr>
 <tr><td><div class="pat"><code>CD_cd-joven</code><button class="cp" data-t="CD_cd-joven">Copiar</button></div></td><td>Nueva CD joven</td><td>—</td><td>En validación</td></tr>
-  </tbody></table></div></details>
+  </tbody></table></div>
+  <div id="add-et" style="margin:4px 0 12px">
+    <button type="button" class="cp" id="et-plus" style="font-size:13px;padding:4px 12px">+ Añadir etiqueta</button>
+    <button type="button" class="cp" id="et-out" hidden style="font-size:13px;padding:4px 12px">Copiar las añadidas</button>
+    <form id="et-form" hidden style="display:none;margin-top:10px;gap:8px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))">
+      <input name="e" placeholder="Etiqueta (p. ej. CD_nuevo-modulo)" required aria-label="Etiqueta">
+      <input name="m" placeholder="Módulo (Figma)" aria-label="Módulo">
+      <input name="s" placeholder="Submódulos / páginas" aria-label="Submódulos">
+      <select name="x" aria-label="Estado de diseño"><option>Liberado</option><option>Liberado / En validación</option><option>En validación</option><option>En validación (bloqueado MD)</option></select>
+      <button type="submit" class="cp" style="font-size:13px;padding:5px 14px">Guardar</button>
+      <span id="et-msg" style="grid-column:1/-1;font-size:13px;color:var(--muted)"></span>
+    </form>
+    <p style="font-size:13px;color:var(--muted);margin:8px 0 0">Las etiquetas que añadas aquí se guardan <b>solo en tu navegador</b>. Para que queden en el manual para todo el equipo, pulsa «Copiar las añadidas» y envíaselas a Gestión.</p>
+  </div>
+  <style>#et-form input,#et-form select{border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:6px;padding:7px 9px;font:inherit;font-size:13.5px;min-width:0}#et-form[data-open]{display:grid!important}tr.extra td:last-child .rm{margin-left:8px}</style>
+  <script>
+  (function(){
+    var K='cdge-etiquetas-extra',tb=document.getElementById('tbl-modulos'),f=document.getElementById('et-form'),plus=document.getElementById('et-plus'),out=document.getElementById('et-out'),msg=document.getElementById('et-msg');
+    if(!tb||!f)return;
+    function load(){try{return JSON.parse(localStorage.getItem(K)||'[]')}catch(e){return[]}}
+    function save(a){try{localStorage.setItem(K,JSON.stringify(a))}catch(e){}}
+    function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+    function copy(t,b){try{navigator.clipboard.writeText(t)}catch(e){}var o=b.textContent;b.textContent='Copiado';setTimeout(function(){b.textContent=o},1200)}
+    function render(){
+      tb.querySelectorAll('tr.extra').forEach(function(x){x.remove()});
+      var a=load();
+      a.forEach(function(r,i){
+        var tr=document.createElement('tr');tr.className='extra';
+        tr.innerHTML='<td><div class="pat"><code>'+esc(r[0])+'</code><button type="button" class="cp c1">Copiar</button></div></td><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td><td>'+esc(r[3])+'<button type="button" class="cp rm" title="Quitar de mi navegador">Quitar</button></td>';
+        tr.querySelector('.c1').onclick=function(){copy(r[0],this)};
+        tr.querySelector('.rm').onclick=function(){var b=load();b.splice(i,1);save(b);render()};
+        tb.appendChild(tr);
+      });
+      out.hidden=!a.length;
+    }
+    plus.onclick=function(){if(f.hasAttribute('data-open')){f.removeAttribute('data-open');f.hidden=true}else{f.setAttribute('data-open','');f.hidden=false;f.e.focus()}};
+    f.onsubmit=function(ev){
+      ev.preventDefault();
+      var e=f.e.value.trim();
+      if(!e||/\s/.test(e)){msg.textContent='La etiqueta no puede estar vacía ni llevar espacios.';return}
+      var a=load();
+      if(a.some(function(r){return r[0]===e})||Array.prototype.some.call(tb.querySelectorAll('tr:not(.extra) code'),function(c){return c.textContent===e})){msg.textContent='Esa etiqueta ya existe.';return}
+      a.push([e,f.m.value.trim()||'—',f.s.value.trim()||'—',f.x.value]);save(a);
+      f.reset();msg.textContent='Añadida: '+e;render();
+    };
+    out.onclick=function(){copy(load().map(function(r){return r.join(' | ')}).join('\n'),out)};
+    render();
+  })();
+  </script>
+  </details>
   <details style="max-width:none"><summary>Transversales: plataforma, tipo de pantalla, estado y acceso</summary>
   <div class="tw"><table>
   <thead><tr><th>Batería</th><th>Etiqueta</th><th>Descripción</th></tr></thead>
