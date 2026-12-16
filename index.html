@@ -377,7 +377,7 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:v
   <details style="max-width:none"><summary>Transversales: plataforma, tipo de pantalla, estado y acceso</summary>
   <div class="tw"><table>
   <thead><tr><th>Batería</th><th>Etiqueta</th><th>Descripción</th></tr></thead>
-  <tbody>
+  <tbody id="tbl-trans">
 <tr><td>Plataforma</td><td><div class="pat"><code>CD_plataforma_mobile</code><button class="cp" data-t="CD_plataforma_mobile">Copiar</button></div></td><td>Diseño/desarrollo móvil (web móvil)</td></tr>
 <tr><td>Plataforma</td><td><div class="pat"><code>CD_plataforma_desktop</code><button class="cp" data-t="CD_plataforma_desktop">Copiar</button></div></td><td>Diseño/desarrollo escritorio</td></tr>
 <tr><td>Plataforma</td><td><div class="pat"><code>CD_plataforma_app</code><button class="cp" data-t="CD_plataforma_app">Copiar</button></div></td><td>Aplicación nativa</td></tr>
@@ -395,19 +395,85 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:v
 <tr><td>Estado de diseño</td><td><div class="pat"><code>CD_estado_descartado</code><button class="cp" data-t="CD_estado_descartado">Copiar</button></div></td><td>Diseño descartado o deprecado</td></tr>
 <tr><td>Acceso</td><td><div class="pat"><code>CD_acceso_con-login</code><button class="cp" data-t="CD_acceso_con-login">Copiar</button></div></td><td>Requiere usuario autenticado</td></tr>
 <tr><td>Acceso</td><td><div class="pat"><code>CD_acceso_sin-login</code><button class="cp" data-t="CD_acceso_sin-login">Copiar</button></div></td><td>Disponible sin autenticar</td></tr>
-  </tbody></table></div></details>
+  </tbody></table></div>
+  <div class="etx" data-t="tbl-trans" data-k="cdge-etiquetas-trans" data-ci="1" style="margin:4px 0 12px">
+    <button type="button" class="cp etx-plus" style="font-size:13px;padding:4px 12px">+ Añadir etiqueta</button>
+    <button type="button" class="cp etx-out" hidden style="font-size:13px;padding:4px 12px">Copiar las añadidas</button>
+    <form class="etx-form" hidden>
+      <input name="f0" placeholder="Batería (p. ej. Plataforma)" aria-label="Batería (p. ej. Plataforma)" list="tbl-trans-dl">
+      <input name="f1" placeholder="Etiqueta (p. ej. CD_plataforma_tv)" aria-label="Etiqueta (p. ej. CD_plataforma_tv)" required>
+      <input name="f2" placeholder="Descripción" aria-label="Descripción">
+      <datalist id="tbl-trans-dl"><option value="Plataforma"><option value="Tipo de pantalla"><option value="Estado de diseño"><option value="Acceso"></datalist>
+      <button type="submit" class="cp" style="font-size:13px;padding:5px 14px">Guardar</button>
+      <span class="etx-msg" style="grid-column:1/-1;font-size:13px;color:var(--muted)"></span>
+    </form>
+    <p style="font-size:13px;color:var(--muted);margin:8px 0 0">Las que añadas aquí se guardan <b>solo en tu navegador</b>. Para que queden en el manual para todo el equipo, pulsa «Copiar las añadidas» y envíaselas a Gestión.</p>
+  </div>
+  </details>
   <details style="max-width:none"><summary>Flujo de Personalización</summary>
   <div class="tw"><table>
   <thead><tr><th>Etiqueta</th><th>Pantalla / paso</th></tr></thead>
-  <tbody>
+  <tbody id="tbl-flujo">
 <tr><td><div class="pat"><code>CD_flujo_preferencias-situacion-personal</code><button class="cp" data-t="CD_flujo_preferencias-situacion-personal">Copiar</button></div></td><td>Paso 1: Situación personal o familiar</td></tr>
 <tr><td><div class="pat"><code>CD_flujo_preferencias-situacion-laboral</code><button class="cp" data-t="CD_flujo_preferencias-situacion-laboral">Copiar</button></div></td><td>Paso 2: Situación laboral o profesional</td></tr>
 <tr><td><div class="pat"><code>CD_flujo_preferencias-temas-interes</code><button class="cp" data-t="CD_flujo_preferencias-temas-interes">Copiar</button></div></td><td>Paso 3: Temas de interés</td></tr>
 <tr><td><div class="pat"><code>CD_flujo_preferencias-notificaciones-push</code><button class="cp" data-t="CD_flujo_preferencias-notificaciones-push">Copiar</button></div></td><td>Paso 4: ¿Quieres activar las notificaciones push?</td></tr>
 <tr><td><div class="pat"><code>CD_flujo_perfil-completado</code><button class="cp" data-t="CD_flujo_perfil-completado">Copiar</button></div></td><td>Paso 5: Perfil completado</td></tr>
 <tr><td><div class="pat"><code>CD_flujo_modal-modo-acceso</code><button class="cp" data-t="CD_flujo_modal-modo-acceso">Copiar</button></div></td><td>Modal: ¿Quieres activar otro modo de acceso?</td></tr>
-  </tbody></table></div></details>
+  </tbody></table></div>
+  <div class="etx" data-t="tbl-flujo" data-k="cdge-etiquetas-flujo" data-ci="0" style="margin:4px 0 12px">
+    <button type="button" class="cp etx-plus" style="font-size:13px;padding:4px 12px">+ Añadir etiqueta</button>
+    <button type="button" class="cp etx-out" hidden style="font-size:13px;padding:4px 12px">Copiar las añadidas</button>
+    <form class="etx-form" hidden>
+      <input name="f0" placeholder="Etiqueta (p. ej. CD_flujo_nuevo-paso)" aria-label="Etiqueta (p. ej. CD_flujo_nuevo-paso)" required>
+      <input name="f1" placeholder="Pantalla / paso" aria-label="Pantalla / paso">
+      <button type="submit" class="cp" style="font-size:13px;padding:5px 14px">Guardar</button>
+      <span class="etx-msg" style="grid-column:1/-1;font-size:13px;color:var(--muted)"></span>
+    </form>
+    <p style="font-size:13px;color:var(--muted);margin:8px 0 0">Las que añadas aquí se guardan <b>solo en tu navegador</b>. Para que queden en el manual para todo el equipo, pulsa «Copiar las añadidas» y envíaselas a Gestión.</p>
+  </div>
+  </details>
 
+<style>.etx-form{display:none;margin-top:10px;gap:8px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}.etx-form[data-open]{display:grid}.etx-form input{border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:6px;padding:7px 9px;font:inherit;font-size:13.5px;min-width:0}tr.extra td:last-child .rm{margin-left:8px}#tbl-trans td:nth-child(2),#tbl-trans th:nth-child(2),#tbl-flujo td:first-child,#tbl-flujo th:first-child{min-width:290px}#tbl-trans td:nth-child(2) code,#tbl-flujo td:first-child code{white-space:nowrap;overflow-wrap:normal;font-size:.95em}</style>
+<script>
+(function(){
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+  function copy(t,b){try{navigator.clipboard.writeText(t)}catch(e){}var o=b.textContent;b.textContent='Copiado';setTimeout(function(){b.textContent=o},1200)}
+  document.querySelectorAll('.etx').forEach(function(w){
+    var tb=document.getElementById(w.dataset.t),K=w.dataset.k,ci=+w.dataset.ci,f=w.querySelector('.etx-form'),plus=w.querySelector('.etx-plus'),out=w.querySelector('.etx-out'),msg=w.querySelector('.etx-msg');
+    function load(){try{return JSON.parse(localStorage.getItem(K)||'[]')}catch(e){return[]}}
+    function save(a){try{localStorage.setItem(K,JSON.stringify(a))}catch(e){}}
+    function render(){
+      tb.querySelectorAll('tr.extra').forEach(function(x){x.remove()});
+      var a=load();
+      a.forEach(function(r,i){
+        var tr=document.createElement('tr');tr.className='extra';
+        tr.innerHTML=r.map(function(c,j){
+          if(j===ci)return '<td><div class="pat"><code>'+esc(c)+'</code><button type="button" class="cp c1">Copiar</button></div></td>';
+          return '<td>'+esc(c)+(j===r.length-1?'<button type="button" class="cp rm" title="Quitar de mi navegador">Quitar</button>':'')+'</td>';
+        }).join('');
+        tr.querySelector('.c1').onclick=function(){copy(r[ci],this)};
+        tr.querySelector('.rm').onclick=function(){var b=load();b.splice(i,1);save(b);render()};
+        tb.appendChild(tr);
+      });
+      out.hidden=!a.length;
+    }
+    plus.onclick=function(){if(f.hasAttribute('data-open')){f.removeAttribute('data-open');f.hidden=true}else{f.setAttribute('data-open','');f.hidden=false;f.elements[ci].focus()}};
+    f.onsubmit=function(ev){
+      ev.preventDefault();
+      var vals=[].map.call(f.querySelectorAll('input'),function(i){return i.value.trim()});
+      var e=vals[ci];
+      if(!e||/\s/.test(e)){msg.textContent='La etiqueta no puede estar vacía ni llevar espacios.';return}
+      var a=load();
+      if(a.some(function(r){return r[ci]===e})||[].some.call(tb.querySelectorAll('tr:not(.extra) code'),function(c){return c.textContent===e})){msg.textContent='Esa etiqueta ya existe.';return}
+      a.push(vals.map(function(x,i){return x||(i===ci?x:'—')}));save(a);
+      f.reset();msg.textContent='Añadida: '+e;render();
+    };
+    out.onclick=function(){copy(load().map(function(r){return r.join(' | ')}).join('\n'),out)};
+    render();
+  });
+})();
+</script>
   <h3>Cómo filtrar por módulo</h3>
   <div class="tw"><table>
     <thead><tr><th>Qué quieres ver</th><th>JQL</th></tr></thead>
