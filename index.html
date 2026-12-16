@@ -474,6 +474,26 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:v
   });
 })();
 </script>
+<style>.etq-search{display:block;width:100%;max-width:420px;margin:8px 0 6px;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:6px;padding:8px 10px;font:inherit;font-size:14px}.etq-count{font-size:12.5px;color:var(--muted);margin:0 0 6px}</style>
+<script>
+(function(){
+  function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+  ['tbl-modulos','tbl-trans','tbl-flujo'].forEach(function(id){
+    var tb=document.getElementById(id);if(!tb)return;
+    var tw=tb.closest('.tw');
+    var inp=document.createElement('input');inp.type='search';inp.className='etq-search';inp.placeholder='Buscar en cualquier columna…';inp.setAttribute('aria-label','Buscar en la tabla');
+    var cnt=document.createElement('p');cnt.className='etq-count';cnt.hidden=true;
+    tw.parentNode.insertBefore(inp,tw);tw.parentNode.insertBefore(cnt,tw);
+    function run(){
+      var q=norm(inp.value.trim()).split(/\s+/).filter(Boolean),rows=tb.querySelectorAll('tr'),n=0;
+      rows.forEach(function(r){var t=norm(r.textContent),ok=q.every(function(w){return t.indexOf(w)>-1});r.style.display=ok?'':'none';if(ok)n++});
+      cnt.hidden=!q.length;cnt.textContent=n?n+' de '+rows.length+' etiquetas':'Sin resultados. Puedes añadirla con «+ Añadir etiqueta».';
+    }
+    inp.addEventListener('input',run);
+    new MutationObserver(function(){if(inp.value)run()}).observe(tb,{childList:true});
+  });
+})();
+</script>
   <h3>Cómo filtrar por módulo</h3>
   <div class="tw"><table>
     <thead><tr><th>Qué quieres ver</th><th>JQL</th></tr></thead>
